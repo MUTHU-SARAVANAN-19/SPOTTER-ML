@@ -140,6 +140,7 @@ def make_pdf(results: Path, chart_path: Path, output: Path) -> None:
         test = f"{row.evaluation_start[5:]} to {row.evaluation_end[5:]}"
         split_rows.append([label, fit, f"{row.train_loads:,}", test, f"{row.test_loads:,}"])
     append_table(story, split_rows, [119, 112, 67, 119, 91])
+    story.append(Spacer(1, 6))
     copy("All split dates are in 2025 (MM-DD). The two development folds determined the model choice. "
          "October was evaluated after the configuration was frozen.", "Footnote")
 
@@ -202,7 +203,9 @@ def make_pdf(results: Path, chart_path: Path, output: Path) -> None:
     compare_cmd = "python spotter.py compare"
     if config["backend"] == "lightgbm":
         compare_cmd += " --backend lightgbm"
-    copy(f"{compare_cmd} | python spotter.py holdout | python spotter.py predict")
+    copy(compare_cmd)
+    copy("python spotter.py holdout")
+    copy("python spotter.py predict")
     copy("Run score.py with validation_predictions.csv and december_predictions.csv, then run "
          "python make_report.py. See the README for complete PowerShell commands.")
     runtime = config["versions"]
