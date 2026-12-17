@@ -1,0 +1,8 @@
+# Versions tested together for the locally executed no-CatBoost fallback.
+numpy==1.26.4
+pandas==2.2.0
+matplotlib==3.11.0
+reportlab==4.2.2
+scipy==1.17.0
+scikit-learn==1.4.1.post1
+lightgbm==4.6.0
